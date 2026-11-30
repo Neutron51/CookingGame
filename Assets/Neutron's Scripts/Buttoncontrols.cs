@@ -61,4 +61,14 @@ public class Buttoncontrols : MonoBehaviour
         button.SetActive(false);
         recipeStep.SetActive(false);
     }
+    public void EndGame()
+    {
+        Debug.Log("End game");
+        Application.Quit();
+    }
+    public void RestartGame()
+    {
+        Debug.Log("Resetting game settings");
+
+    }
 }
