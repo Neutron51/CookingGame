@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.GraphicsBuffer;
 
 public class Odotaminipeli : MonoBehaviour
 {
     public float moveSpeed = 10f;
-
 
     public Slider slider;
     public Image sliderFill;
@@ -12,9 +12,22 @@ public class Odotaminipeli : MonoBehaviour
     public Color lowColor = Color.red;
     public Color highColor = Color.green;
 
+    public float perfectMin = 75f;
+    public float perfectMax = 85f;
     public float perfectValue = 80f;
     public float perfectTolerance = 100f;
     public float overTheLine = 100f;
+
+    public AudioSource drumrollSource;
+    public AudioClip drumrollSound;
+    public AudioClip successSound;
+    public AudioClip awwSound;
+
+    public float maxDrumrollVolume = 1f;
+    public float minDrumrollVolume = 0f;
+
+    private float Target;
+    private Color targetColor;
 
     private bool hasSucceeded = false;
     private bool hasFailed = false;
@@ -28,6 +41,11 @@ public class Odotaminipeli : MonoBehaviour
         slider.minValue = 0f;
         slider.maxValue = 100f;
         slider.value = 0.01f;
+
+        drumrollSource.clip = drumrollSound;
+        drumrollSource.loop = true;
+        drumrollSource.volume = minDrumrollVolume;
+        drumrollSource.Play();
     }
 
     // Update is called once per frame
@@ -40,21 +58,31 @@ public class Odotaminipeli : MonoBehaviour
 
         slider.value += moveSpeed * Time.deltaTime;
 
-        float t;
-        Color targetColor;
-
         if (slider.value <= perfectValue)
         {
-            t = Mathf.InverseLerp(0f, perfectValue, slider.value);
-            targetColor = Color.Lerp(lowColor, highColor, t);
+            Target = Mathf.InverseLerp(0f, perfectValue, slider.value);
+            targetColor = Color.Lerp(lowColor, highColor, Target);
         }
         else
         {
-            t = Mathf.InverseLerp(perfectValue, slider.maxValue, slider.value);
-            targetColor = Color.Lerp(highColor, lowColor, t);
+            Target = Mathf.InverseLerp(perfectValue, slider.maxValue, slider.value);
+            targetColor = Color.Lerp(highColor, lowColor, Target);
         }
 
-        sliderFill.color = Color.Lerp(sliderFill.color,targetColor,Time.deltaTime * 3f);
+        sliderFill.color = Color.Lerp(sliderFill.color, targetColor, Time.deltaTime * 3f);
+
+        if (slider.value <= perfectValue)
+        {
+            Target = Mathf.InverseLerp(0f, perfectValue, slider.value);
+
+            drumrollSource.volume = Mathf.Lerp(minDrumrollVolume, maxDrumrollVolume, Target);
+        }
+        else
+        {
+            Target = Mathf.InverseLerp(perfectValue, slider.maxValue, slider.value);
+
+            drumrollSource.volume = Mathf.Lerp(maxDrumrollVolume, minDrumrollVolume, Target);
+        }
     }
     public void ButtonTap()
     {
@@ -64,29 +92,36 @@ public class Odotaminipeli : MonoBehaviour
         }
 
         hasStopped = true;
+        drumrollSource.Stop();
 
         float currentValue = slider.value;
 
-        if (Mathf.Abs(currentValue - perfectValue) <= perfectTolerance)
+        if (currentValue >= perfectMin && currentValue <= perfectMax)
         {
-            hasStopped = true;
+            hasSucceeded = true;
+
             Debug.Log("PERFECT SCORE!");
-            gameManager.FinishRecipeStep2();
+
+            drumrollSource.PlayOneShot(successSound);
+
+            //gameManager.FinishRecipeStep2();
         }
         else
         {
             hasFailed = true;
 
-            if (currentValue < perfectValue)
+            drumrollSource.PlayOneShot(awwSound);
+
+            if (currentValue < perfectMin)
             {
                 Debug.Log("You Lose! Too Early!");
-                gameManager.FinishRecipeStep2();
             }
             else
             {
                 Debug.Log("You Lose! Too Late!");
-                gameManager.FinishRecipeStep2();
             }
+
+            //gameManager.FinishRecipeStep2();
         }
     }
 
@@ -101,6 +136,9 @@ public class Odotaminipeli : MonoBehaviour
         sliderFill.color = lowColor;
 
         slider.enabled = true;
+
+        drumrollSource.volume = minDrumrollVolume;
+        drumrollSource.Play();
 
         Debug.Log("Minigame restarted!");
     }
