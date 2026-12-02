@@ -9,9 +9,15 @@ public class Reaction_time_minigame : MonoBehaviour
 
     public RectTransform background;
 
-    public GameObject[] hearts;
+    public GameObject[] Hearts;
 
     public int maxSuccesses = 3;
+
+    public AudioSource audioSource;
+    public AudioClip successSound;
+    public AudioClip awwSound;
+
+    public ParticleSystem[] successParticles;
 
     private RectTransform pointerTransform;
     private Vector3 targetPosition;
@@ -28,7 +34,7 @@ public class Reaction_time_minigame : MonoBehaviour
     void Start()
     {
         pointerTransform = GetComponent<RectTransform>();
-        currentHearts = hearts.Length;
+        currentHearts = Hearts.Length;
 
         startingPosition = pointerTransform.position;
         startingSafeZonePosition = safeZone.anchoredPosition;
@@ -76,7 +82,20 @@ public class Reaction_time_minigame : MonoBehaviour
         {
             Debug.Log("Success!");
 
-            successCount++;
+            audioSource.PlayOneShot(successSound);
+
+            foreach (ParticleSystem particle in successParticles)
+            {
+                if (particle != null)
+                {
+                    particle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    particle.Play(true);
+
+                    Debug.Log("Confetti particle played: " + particle.name);
+                }
+            }
+
+            successCount++; 
 
             if (successCount >= maxSuccesses)
             {
@@ -90,6 +109,8 @@ public class Reaction_time_minigame : MonoBehaviour
         {
             Debug.Log("Fail!");
 
+            audioSource.PlayOneShot(awwSound);
+
             LoseHeart();
         }
     }
@@ -100,7 +121,7 @@ public class Reaction_time_minigame : MonoBehaviour
 
         if (currentHearts >= 0)
         {
-            hearts[currentHearts].SetActive(false);
+            Hearts[currentHearts].SetActive(false);
         }
 
         if (currentHearts <= 0)
@@ -144,9 +165,9 @@ public class Reaction_time_minigame : MonoBehaviour
         hasFailed = false;
 
         successCount = 0;
-        currentHearts = hearts.Length;
+        currentHearts = Hearts.Length;
 
-        foreach (GameObject heart in hearts)
+        foreach (GameObject heart in Hearts)
         {
             heart.SetActive(true);
         }
