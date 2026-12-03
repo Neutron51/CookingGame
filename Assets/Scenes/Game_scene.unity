@@ -10672,7 +10672,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2628551345072958769, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7486338127265923687, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: sliderFill
@@ -10688,11 +10688,11 @@ PrefabInstance:
       objectReference: {fileID: 1833730060}
     - target: {fileID: 8074964304249311400, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8408550926957064603, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8542631716646563544, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: m_Pivot.x
@@ -10921,7 +10921,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2087018735655972648, guid: e335dcf2d9b5ec742a68100681b7290c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3626207784388271837, guid: e335dcf2d9b5ec742a68100681b7290c, type: 3}
       propertyPath: m_Color.b
@@ -11015,6 +11015,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7138018686938926167, guid: e335dcf2d9b5ec742a68100681b7290c, type: 3}
+      propertyPath: awwSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 2d3dbc6a69f12b143878b43c86357f69, type: 3}
     - target: {fileID: 7138018686938926167, guid: e335dcf2d9b5ec742a68100681b7290c, type: 3}
       propertyPath: background
       value: 
