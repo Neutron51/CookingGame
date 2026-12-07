@@ -3,6 +3,7 @@ using UnityEngine.EventSystems;
 
 public class Touchscreenswipe : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
+    public int Points;
     public GameObject[] Steps;
     [SerializeField] private int currentSteps;
     [SerializeField] private GameObject currentStepObject;
