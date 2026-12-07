@@ -69,6 +69,5 @@ public class Buttoncontrols : MonoBehaviour
     public void RestartGame()
     {
         Debug.Log("Resetting game settings");
-
     }
 }

@@ -20,6 +20,7 @@ public class Gamemanager : MonoBehaviour
     [SerializeField] private int currentStep;
     public string currentRecipeText;
     public List<Recipes> recipes;
+    private int final_total_stars_awarded;
     public void SelectRecipe()
     {
         currentRecipe = recipes[Random.Range(0, recipes.Count)];
@@ -88,5 +89,13 @@ public class Gamemanager : MonoBehaviour
         InitialInstance = false;
         currentRecipe = null;
         currentRecipeText = null;
+    }
+    private void CalculatePlayersFinalScore()
+    {
+        final_total_stars_awarded = 0;
+        for (int i = 0; i < RecipeSteps.Count; i++)
+        {
+
+        }
     }
 }

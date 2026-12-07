@@ -18,6 +18,7 @@ public class Touchscreenbehavior : MonoBehaviour,
     [SerializeField] private float star_three;
     private Vector2 lastDirection;
     private bool goalReached = false;
+    private int amount_of_points;
     private void Start()
     {
         MinigameTimerSetup();
@@ -80,29 +81,27 @@ public class Touchscreenbehavior : MonoBehaviour,
     }
     private void CheckPlayerScoreAndAwardStars()
     {
+        amount_of_points = 0;
         if (current_timer_time <= star_one)
         {
-            earned_stars[0].SetActive(true);
-        }
-        else if (current_timer_time > star_one)
-        {
-            unearned_stars[0].SetActive(true);
+            amount_of_points = 1;
         }
         if (current_timer_time <= star_two)
         {
-            earned_stars[1].SetActive(true);
-        }
-        else if (current_timer_time > star_two)
-        {
-            unearned_stars[1].SetActive(true);
+            amount_of_points = 2;
         }
         if (current_timer_time <= star_three)
         {
-            earned_stars[2].SetActive(true);
+            amount_of_points = 3;
         }
-        else if (current_timer_time > star_three)
+        AwardPlayerStars();
+    }
+    private void AwardPlayerStars()
+    {
+        for (int i = 0; i < 3; i++)
         {
-            unearned_stars[2].SetActive(true);
+            earned_stars[i].SetActive(amount_of_points > i);
+            unearned_stars[i].SetActive(amount_of_points <= i);
         }
     }
 }
