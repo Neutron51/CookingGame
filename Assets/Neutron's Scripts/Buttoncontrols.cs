@@ -12,7 +12,7 @@ public class Buttoncontrols : MonoBehaviour
     [SerializeField] private TextMeshProUGUI RecipeText;
     public void StartButton()
     {
-        Debug.Log("Choosing random recipe from list");
+        /*Debug.Log("Choosing random recipe from list");
         gameManager.SelectRecipe();
         Debug.Log("Fidning steps lists for chosen recipe");
         RecipeText.text = gameManager.currentRecipeText;
@@ -20,6 +20,14 @@ public class Buttoncontrols : MonoBehaviour
         RecipeText.text = gameManager.currentRecipeText;
         Debug.Log("Start screen turned off");
         startScreen.SetActive(false); 
+        recipeScreen.SetActive(true);*/
+        if (!gameManager.SelectRecipe())
+        {
+            Debug.Log("There are no more recipes to play!");
+            return;
+        }
+        RecipeText.text = gameManager.currentRecipeText;
+        startScreen.SetActive(false);
         recipeScreen.SetActive(true);
     }
     public void FinishedReadingRecipe()
@@ -30,6 +38,9 @@ public class Buttoncontrols : MonoBehaviour
     }
     public void FinisheRecipeMoveToEnd()
     {
+        gameManager.CompleteCurrentRecipe();
+        gameManager.ResetGameLoop();
+        endScreen.SetActive(true);
         gameManager.ResetGameLoop();
         Debug.Log("Initiate next step in recipe");
         endScreen.SetActive(true);

@@ -25,16 +25,28 @@ public class Gamemanager : MonoBehaviour
     [SerializeField] private Odotaminipeli miniGameType2;
     [SerializeField] private PainaMinipeli miniGameType3;
     [SerializeField] private Reaction_time_minigame miniGameType4;
-    public void SelectRecipe()
+    public bool SelectRecipe()
     {
-        currentRecipe = recipes[Random.Range(0, recipes.Count)];
+        List<Recipes> availableRecipes = recipes.FindAll(recipe => recipe != null && !recipe.HasBeenDone);
+        if (availableRecipes.Count == 0)
+        {
+            Debug.Log("All recipes have been completed!");
+            return false;
+        }
+        currentRecipe = availableRecipes[Random.Range(0, availableRecipes.Count)];
+        currentRecipeText = currentRecipe.RecipeText;
+        currentStep = 0;
+        InitialInstance = false;
+        RecipeSteps.Clear();
+        return true;
+        /*currentRecipe = recipes[Random.Range(0, recipes.Count)];
         while (currentRecipe.HasBeenDone)
         {
             currentRecipe = recipes[Random.Range(0, recipes.Count)];
         }
         currentRecipeText = currentRecipe.RecipeText;
         currentRecipe.HasBeenDone = true;
-        currentStep = 0;
+        currentStep = 0;*/
     }
     public void NextStep()
     {
@@ -104,6 +116,13 @@ public class Gamemanager : MonoBehaviour
         for (int i = 0; i < RecipeSteps.Count; i++)
         {
 
+        }
+    }
+    public void CompleteCurrentRecipe()
+    {
+        if (currentRecipe != null)
+        {
+            currentRecipe.HasBeenDone = true;
         }
     }
 }

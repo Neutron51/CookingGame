@@ -801,11 +801,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63456bb8129453049a33a972535c242f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
-  gameManager: {fileID: 0}
-  endScreen: {fileID: 0}
+  gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 1835550830}
   RecipeTextBox: {fileID: 0}
-  startScreen: {fileID: 0}
-  recipeScreen: {fileID: 0}
+  startScreen: {fileID: 1882007604}
+  recipeScreen: {fileID: 149846296}
   RecipeText: {fileID: 0}
 --- !u!114 &117593219
 MonoBehaviour:
@@ -1289,6 +1289,10 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 1539841518}
+    - target: {fileID: 7138018686938926167, guid: e335dcf2d9b5ec742a68100681b7290c, type: 3}
+      propertyPath: gamemanager
+      value: 
+      objectReference: {fileID: 1539841518}
     - target: {fileID: 7394540806620458818, guid: e335dcf2d9b5ec742a68100681b7290c, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -1343,17 +1347,119 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e335dcf2d9b5ec742a68100681b7290c, type: 3}
+--- !u!1 &327286868 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 210491293580852961, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
+  m_PrefabInstance: {fileID: 2019152308}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &327286869 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7486338127265923687, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
   m_PrefabInstance: {fileID: 2019152308}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 327286868}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5e93f7ccffc81884f8d9ca29910ce766, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Odotaminipeli
+--- !u!82 &327286872
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 327286868}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &332892473 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1900094629544627949, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
@@ -5594,7 +5700,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1714313195}
         m_TargetAssemblyTypeName: Buttoncontrols, Assembly-CSharp
-        m_MethodName: RestartGame
+        m_MethodName: ResetGames
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6112,7 +6218,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
-  endScreen: {fileID: 0}
+  endScreen: {fileID: 1835550830}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -6734,6 +6840,10 @@ PrefabInstance:
       value: 320
       objectReference: {fileID: 0}
     - target: {fileID: 7486338127265923687, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
+      propertyPath: awwSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 2d3dbc6a69f12b143878b43c86357f69, type: 3}
+    - target: {fileID: 7486338127265923687, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: moveSpeed
       value: 20
       objectReference: {fileID: 0}
@@ -6745,6 +6855,18 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 1539841518}
+    - target: {fileID: 7486338127265923687, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
+      propertyPath: successSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 38de2255c831c3848943405095f7007c, type: 3}
+    - target: {fileID: 7486338127265923687, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
+      propertyPath: drumrollSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 7363fac65db36e449ab850b0c271e7d5, type: 3}
+    - target: {fileID: 7486338127265923687, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
+      propertyPath: drumrollSource
+      value: 
+      objectReference: {fileID: 327286872}
     - target: {fileID: 7486338127265923687, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: perfectTolerance
       value: 5
@@ -6876,7 +6998,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8542631716646563544, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       insertIndex: 0
       addedObject: {fileID: 2005142411}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 210491293580852961, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 327286872}
   m_SourcePrefab: {fileID: 100100000, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
 --- !u!224 &2019152309 stripped
 RectTransform:
