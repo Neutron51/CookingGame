@@ -216,11 +216,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!82 &1018068497 stripped
-AudioSource:
-  m_CorrespondingSourceObject: {fileID: 8025236231323476146, guid: b027dce982a25de498d2fe3a489f621b, type: 3}
-  m_PrefabInstance: {fileID: 4246639490308173598}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1027724090
 GameObject:
   m_ObjectHideFlags: 0
@@ -627,21 +622,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1075511695}
     m_Modifications:
+    - target: {fileID: 300964381342434148, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 2628551345072958769, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: m_Name
       value: Odotaminipeli
       objectReference: {fileID: 0}
     - target: {fileID: 2628551345072958769, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2758960452692744876, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
+      propertyPath: m_Resource
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8074964304249311400, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8408550926957064603, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8542631716646563544, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: m_Pivot.x
@@ -741,22 +744,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1075511695}
     m_Modifications:
-    - target: {fileID: 1795189213538666971, guid: b027dce982a25de498d2fe3a489f621b, type: 3}
-      propertyPath: SFX
-      value: 
-      objectReference: {fileID: 1018068497}
-    - target: {fileID: 1795189213538666971, guid: b027dce982a25de498d2fe3a489f621b, type: 3}
-      propertyPath: awwSound
-      value: 
-      objectReference: {fileID: 8300000, guid: 2d3dbc6a69f12b143878b43c86357f69, type: 3}
-    - target: {fileID: 1795189213538666971, guid: b027dce982a25de498d2fe3a489f621b, type: 3}
-      propertyPath: successSound
-      value: 
-      objectReference: {fileID: 8300000, guid: 38de2255c831c3848943405095f7007c, type: 3}
-    - target: {fileID: 2147752844963203522, guid: b027dce982a25de498d2fe3a489f621b, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 3c581494207b9af42abe6730ca555066, type: 3}
+    - target: {fileID: 1620456154839663782, guid: b027dce982a25de498d2fe3a489f621b, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 2405469753347186453, guid: b027dce982a25de498d2fe3a489f621b, type: 3}
       propertyPath: m_Name
       value: TappingMinigame
@@ -841,10 +832,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4543621969522247832, guid: b027dce982a25de498d2fe3a489f621b, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: efec10ef182b13b47a2448bfcddeceba, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
