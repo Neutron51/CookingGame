@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &26176566 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7138018686938926167, guid: e335dcf2d9b5ec742a68100681b7290c, type: 3}
+  m_PrefabInstance: {fileID: 304166363}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d176741dbb9b2ab44bbd34c4b517871e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &26675805
 GameObject:
   m_ObjectHideFlags: 0
@@ -686,14 +697,15 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 113560385}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1974460695}
   - {fileID: 1714313191}
-  m_Father: {fileID: 1793138635}
+  - {fileID: 117593217}
+  m_Father: {fileID: 1835550831}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -765,17 +777,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 117593216}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1793138635}
+  m_Father: {fileID: 113560386}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -1681, y: 878}
-  m_SizeDelta: {x: -3496.127, y: -1869.0262}
+  m_AnchoredPosition: {x: -1681, y: 619}
+  m_SizeDelta: {x: -1156.127, y: -1409.0262}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &117593218
 MonoBehaviour:
@@ -790,6 +802,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 0}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -1330,6 +1343,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e335dcf2d9b5ec742a68100681b7290c, type: 3}
+--- !u!114 &327286869 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7486338127265923687, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
+  m_PrefabInstance: {fileID: 2019152308}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e93f7ccffc81884f8d9ca29910ce766, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Odotaminipeli
 --- !u!1 &332892473 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1900094629544627949, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
@@ -1563,6 +1587,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 946351683}
   startScreen: {fileID: 1882007604}
   recipeScreen: {fileID: 149846296}
@@ -1931,11 +1956,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 32972524}
+  m_Father: {fileID: 1348429413}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1700, y: -1273}
+  m_AnchoredPosition: {x: 1700, y: -923}
   m_SizeDelta: {x: 200, y: 250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &753296198
@@ -1951,6 +1976,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -2001,7 +2027,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 753296198}
         m_TargetAssemblyTypeName: Buttoncontrols, Assembly-CSharp
-        m_MethodName: FinishRecipeStep4
+        m_MethodName: FinishRecipeMoveToNext
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2387,7 +2413,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &962411553
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2400,6 +2426,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1324413457}
   - {fileID: 1400077434}
   m_Father: {fileID: 1281853449}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2657,10 +2684,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 862596584483359133, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 753296197}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
 --- !u!1 &1006694299
@@ -2789,11 +2813,6 @@ GameObject:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1090411051318202849, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
   m_PrefabInstance: {fileID: 973643699}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &1115075676 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 4215023475861560147, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
-  m_PrefabInstance: {fileID: 1420292465}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1116789790
 GameObject:
@@ -2977,11 +2996,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 548471409}
+  m_Father: {fileID: 1530252968}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1700, y: -1276}
+  m_AnchoredPosition: {x: 1700, y: -926}
   m_SizeDelta: {x: 200, y: 250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1172882097
@@ -2997,6 +3016,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -3047,7 +3067,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1172882097}
         m_TargetAssemblyTypeName: Buttoncontrols, Assembly-CSharp
-        m_MethodName: FinishRecipeStep4
+        m_MethodName: FinishRecipeMoveToNext
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3474,11 +3494,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1400077434}
+  m_Father: {fileID: 962411553}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1700, y: -1276}
+  m_AnchoredPosition: {x: 1700, y: -926}
   m_SizeDelta: {x: 200, y: 250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1324413458
@@ -3527,7 +3547,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1324413461}
         m_TargetAssemblyTypeName: Buttoncontrols, Assembly-CSharp
-        m_MethodName: FinishRecipeStep4
+        m_MethodName: FinishRecipeMoveToNext
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3588,6 +3608,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -3655,6 +3676,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 753296197}
   - {fileID: 32972524}
   m_Father: {fileID: 167119821}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4150,10 +4172,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 4215023475861560147, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1875000810}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
 --- !u!1 &1452824538
@@ -4432,6 +4451,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1172882096}
   - {fileID: 548471409}
   m_Father: {fileID: 1452824539}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4570,6 +4590,10 @@ MonoBehaviour:
     - Peel potato
     - Cut potato
     - Mix with olive oil and salt
+  miniGameType1: {fileID: 541143761}
+  miniGameType2: {fileID: 327286869}
+  miniGameType3: {fileID: 1837198509}
+  miniGameType4: {fileID: 26176566}
 --- !u!82 &1539841519
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4720,6 +4744,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 149846296}
@@ -4984,10 +5009,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 862596584483359133, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1172882096}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
 --- !u!1 &1628810296 stripped
@@ -5031,6 +5053,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1875000810}
   - {fileID: 725014724}
   m_Father: {fileID: 26675806}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5632,9 +5655,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 1835550830}
   RecipeTextBox: {fileID: 0}
-  startScreen: {fileID: 0}
-  recipeScreen: {fileID: 0}
+  startScreen: {fileID: 1882007604}
+  recipeScreen: {fileID: 149846296}
   RecipeText: {fileID: 0}
 --- !u!1 &1746457017
 GameObject:
@@ -5822,14 +5846,13 @@ GameObject:
   m_Component:
   - component: {fileID: 1793138635}
   - component: {fileID: 1793138637}
-  - component: {fileID: 1793138636}
   m_Layer: 5
-  m_Name: End screen
+  m_Name: ' End screen holder'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1793138635
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5842,8 +5865,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 117593217}
-  - {fileID: 113560386}
+  - {fileID: 1835550831}
   m_Father: {fileID: 1713607466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -5851,36 +5873,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1793138636
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1793138634}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c944883a5c2b9e14bbc8cb0ff58b7a8c, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &1793138637
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -5981,6 +5973,93 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1835550830
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1835550831}
+  - component: {fileID: 1835550833}
+  - component: {fileID: 1835550832}
+  m_Layer: 5
+  m_Name: Background
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1835550831
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1835550830}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 113560386}
+  m_Father: {fileID: 1793138635}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1835550832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1835550830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 9e280a79fbc829841ba2b8f54a691292, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1835550833
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1835550830}
+  m_CullTransparentMesh: 1
+--- !u!114 &1837198509 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1795189213538666971, guid: b027dce982a25de498d2fe3a489f621b, type: 3}
+  m_PrefabInstance: {fileID: 1289315396}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 866bac5405229ef4682da2b48547027e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PainaMinipeli
 --- !u!1 &1875000809
 GameObject:
   m_ObjectHideFlags: 0
@@ -6013,11 +6092,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1115075676}
+  m_Father: {fileID: 1659170390}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1682.5, y: -1057}
+  m_AnchoredPosition: {x: 1750, y: -850}
   m_SizeDelta: {x: 200, y: 250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1875000811
@@ -6033,6 +6112,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -6083,7 +6163,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1875000811}
         m_TargetAssemblyTypeName: Buttoncontrols, Assembly-CSharp
-        m_MethodName: FinishRecipeStep3
+        m_MethodName: FinisheRecipeMoveToEnd
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7109,7 +7189,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3088450208583188476, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4215023475861560147, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
       propertyPath: m_AnchorMax.x
@@ -7169,10 +7249,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 862596584483359133, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1324413457}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 47fa4aac750c8584ea37024b6b14fc90, type: 3}
 --- !u!1660057539 &9223372036854775807

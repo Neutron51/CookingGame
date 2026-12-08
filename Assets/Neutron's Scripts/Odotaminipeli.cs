@@ -104,7 +104,7 @@ public class Odotaminipeli : MonoBehaviour
 
             drumrollSource.PlayOneShot(successSound);
 
-            //gameManager.FinishRecipeStep2();
+            gameManager.FinishRecipeStep2();
         }
         else
         {
@@ -121,11 +121,11 @@ public class Odotaminipeli : MonoBehaviour
                 Debug.Log("You Lose! Too Late!");
             }
 
-            //gameManager.FinishRecipeStep2();
+            gameManager.FinishRecipeStep2();
         }
     }
 
-    public void RestartMinigame()
+    public void ResetGameMinigame()
     {
         hasSucceeded = false;
         hasFailed = false;

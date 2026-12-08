@@ -11,7 +11,7 @@ public class PainaMinipeli : MonoBehaviour
 
     public Color lowColor = Color.red;
     public Color highColor = Color.green;
-
+    private bool hasFinished = false;
     private bool hasSucceeded = false;
     private bool hasFailed = false;
 
@@ -34,7 +34,19 @@ public class PainaMinipeli : MonoBehaviour
 
         GetComponent<Slider>().enabled = true;
 
-        if (hasSucceeded == true)
+
+        if (hasFinished)
+        {
+            return;
+        }
+        if (hasSucceeded || hasFailed )
+        {
+            gameManager.FinishRecipeStep3();
+            hasFinished = true;
+            return;
+        }
+
+        /*if (hasSucceeded == true)
         {
             gameManager.FinishRecipeStep3();
             return;
@@ -44,7 +56,7 @@ public class PainaMinipeli : MonoBehaviour
         {
             gameManager.FinishRecipeStep3();
             return;
-        }
+        }*/
 
         slider.value -= moveSpeed * Time.deltaTime;
 
@@ -85,10 +97,11 @@ public class PainaMinipeli : MonoBehaviour
         }
     }
 
-    public void RestartMinigame()
+    public void ResetGameMinigame()
     {
         hasSucceeded = false;
         hasFailed = false;
+        hasFinished = false;
 
         slider.value = 20f;
 

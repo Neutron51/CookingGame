@@ -24,12 +24,13 @@ public class Reaction_time_minigame : MonoBehaviour
 
     private int currentHearts;
     private int successCount = 0;
-
+    private bool hasFinished = false;
     private bool hasSucceeded = false;
     private bool hasFailed = false;
 
     private Vector3 startingPosition;
     private Vector2 startingSafeZonePosition;
+    [SerializeField] private Gamemanager gamemanager;
 
     void Start()
     {
@@ -148,18 +149,18 @@ public class Reaction_time_minigame : MonoBehaviour
     void WinGame()
     {
         hasFailed = true;
-
+        gamemanager.FinishRecipeStep4();
         Debug.Log("Minigame Complete!");
     }
 
     void LoseGame()
     {
         hasFailed = true;
-
+        gamemanager.FinishRecipeStep4();
         Debug.Log("Minigame Failed!");
     }
 
-    public void RestartMinigame()
+    public void ResetGameMinigame()
     {
         hasSucceeded = false;
         hasFailed = false;

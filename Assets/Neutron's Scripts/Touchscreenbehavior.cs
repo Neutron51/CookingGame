@@ -104,4 +104,21 @@ public class Touchscreenbehavior : MonoBehaviour,
             unearned_stars[i].SetActive(amount_of_points <= i);
         }
     }
+    public void ResetGameMinigame()
+    {
+        goalReached = false;
+        currentRotations = 0f;
+        current_timer_time = 0f;
+        lastDirection = Vector2.zero;
+        MinigameTimerSetup();
+        timer_clock_hand.transform.localRotation = Quaternion.identity;
+        foreach (GameObject star in earned_stars)
+        {
+            star.SetActive(false);
+        }
+        foreach (GameObject star in unearned_stars)
+        {
+            star.SetActive(false);
+        }
+    }
 }

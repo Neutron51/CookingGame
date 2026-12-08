@@ -21,6 +21,10 @@ public class Gamemanager : MonoBehaviour
     public string currentRecipeText;
     public List<Recipes> recipes;
     private int final_total_stars_awarded;
+    [SerializeField] private Touchscreenbehavior miniGameType1;
+    [SerializeField] private Odotaminipeli miniGameType2;
+    [SerializeField] private PainaMinipeli miniGameType3;
+    [SerializeField] private Reaction_time_minigame miniGameType4;
     public void SelectRecipe()
     {
         currentRecipe = recipes[Random.Range(0, recipes.Count)];
@@ -82,13 +86,17 @@ public class Gamemanager : MonoBehaviour
         RecipeSteps[3].transform.GetChild(1).gameObject.SetActive(true);
         Debug.Log("Initiate next step in recipe 4");
     }
-    public void GameLoops()
+    public void ResetGameLoop()
     {
         startScreen.SetActive(true);
         recipeScreen.SetActive(true);
         InitialInstance = false;
         currentRecipe = null;
         currentRecipeText = null;
+        miniGameType1.ResetGameMinigame();
+        miniGameType2.ResetGameMinigame();
+        miniGameType3.ResetGameMinigame();
+        miniGameType4.ResetGameMinigame();
     }
     private void CalculatePlayersFinalScore()
     {
