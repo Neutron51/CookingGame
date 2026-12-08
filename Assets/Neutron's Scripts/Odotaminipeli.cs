@@ -23,7 +23,7 @@ public class Odotaminipeli : MonoBehaviour
     public AudioClip successSound;
     public AudioClip awwSound;
 
-    public float maxDrumrollVolume = .6f;
+    public float maxDrumrollVolume = 0.6f;
     public float minDrumrollVolume = 0f;
 
     private float Target;

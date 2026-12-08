@@ -12,6 +12,10 @@ public class PainaMinipeli : MonoBehaviour
     public Color lowColor = Color.red;
     public Color highColor = Color.green;
 
+    public AudioSource SFX;
+    public AudioClip successSound;
+    public AudioClip awwSound;
+
     private bool hasSucceeded = false;
     private bool hasFailed = false;
 
@@ -52,6 +56,9 @@ public class PainaMinipeli : MonoBehaviour
         {
             slider.value = 0f;
             hasFailed = true;
+
+            SFX.PlayOneShot(awwSound);
+
             Debug.Log("You Lose!");
         }
 
@@ -81,6 +88,9 @@ public class PainaMinipeli : MonoBehaviour
         {
             slider.value = 100f;
             hasSucceeded = true;
+
+            SFX.PlayOneShot(successSound);
+
             Debug.Log("You Win!");
         }
     }
