@@ -36,7 +36,6 @@ public class Reaction_time_minigame : MonoBehaviour
         pointerTransform = GetComponent<RectTransform>();
         currentHearts = Hearts.Length;
 
-        startingPosition = pointerTransform.position;
         startingSafeZonePosition = safeZone.anchoredPosition;
 
         targetPosition = pointB.position;
@@ -171,8 +170,6 @@ public class Reaction_time_minigame : MonoBehaviour
         {
             heart.SetActive(true);
         }
-
-        pointerTransform.position = startingPosition;
 
         targetPosition = pointB.position;
 
