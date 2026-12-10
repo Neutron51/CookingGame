@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Reaction_time_minigame : MonoBehaviour, ResetGameMinigame
+public class Reaction_time_minigame : MonoBehaviour, ResetGameMinigame, MiniGameScore
 {
     public Transform pointA;
     public Transform pointB;
@@ -38,11 +38,10 @@ public class Reaction_time_minigame : MonoBehaviour, ResetGameMinigame
     [SerializeField] private float star_two;
     [SerializeField] private float star_three;
     private bool goalReached = false;
-    private int amount_of_points;
+    public int amount_of_points;
     [SerializeField] private GameObject timer_clock_hand;
     [SerializeField] private GameObject[] earned_stars;
     [SerializeField] private GameObject[] unearned_stars;
-
     void Start()
     {
         pointerTransform = GetComponent<RectTransform>();
@@ -99,6 +98,8 @@ public class Reaction_time_minigame : MonoBehaviour, ResetGameMinigame
 
         if (RectTransformUtility.RectangleContainsScreenPoint(safeZone,pointerTransform.position,null))
         {
+
+
             Debug.Log("Success!");
 
             audioSource.PlayOneShot(successSound);
@@ -166,14 +167,18 @@ public class Reaction_time_minigame : MonoBehaviour, ResetGameMinigame
 
     void WinGame()
     {
-        hasFailed = true;
+        goalReached = true;
+        hasSucceeded = true;
+        CheckPlayerScoreAndAwardStars();
         gamemanager.FinishRecipeStep4();
         Debug.Log("Minigame Complete!");
     }
 
     void LoseGame()
     {
+        goalReached = true;
         hasFailed = true;
+        CheckPlayerScoreAndAwardStars();
         gamemanager.FinishRecipeStep4();
         Debug.Log("Minigame Failed!");
     }
@@ -215,19 +220,24 @@ public class Reaction_time_minigame : MonoBehaviour, ResetGameMinigame
     private void CheckPlayerScoreAndAwardStars()
     {
         amount_of_points = 0;
-        if (current_timer_time <= star_one)
+        if (hasFailed == true)
         {
-            amount_of_points = 1;
+            amount_of_points = 0;
         }
-        if (current_timer_time <= star_two)
-        {
-            amount_of_points = 2;
-        }
-        if (current_timer_time <= star_three)
+        else if (current_timer_time <= star_three)
         {
             amount_of_points = 3;
         }
+        else if (current_timer_time <= star_two)
+        {
+            amount_of_points = 2;
+        }
+        else if (current_timer_time <= star_one)
+        {
+            amount_of_points = 1;
+        }
         AwardPlayerStars();
+        Debug.Log(amount_of_points);
     }
     private void AwardPlayerStars()
     {
@@ -236,5 +246,9 @@ public class Reaction_time_minigame : MonoBehaviour, ResetGameMinigame
             earned_stars[i].SetActive(amount_of_points > i);
             unearned_stars[i].SetActive(amount_of_points <= i);
         }
+    }
+    public int GetScore()
+    {
+        return amount_of_points;
     }
 }

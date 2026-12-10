@@ -16,15 +16,19 @@ public class Gamemanager : MonoBehaviour
     [SerializeField] List<GameObject> RecipeSteps = new List<GameObject>();
     [SerializeField] private GameObject startScreen;
     [SerializeField] private GameObject recipeScreen;
+    [SerializeField] private GameObject[] EarnedStars;
+    [SerializeField] private GameObject[] UnearnedStars;
     [SerializeField] private Recipes currentRecipe;
     [SerializeField] private int currentStep;
     public string currentRecipeText;
     public List<Recipes> recipes;
-    private int final_total_stars_awarded;
     [SerializeField] private Touchscreenbehavior miniGameType1;
     [SerializeField] private Odotaminipeli miniGameType2;
     [SerializeField] private PainaMinipeli miniGameType3;
     [SerializeField] private Reaction_time_minigame miniGameType4;
+    private int final_total_stars_awarded;
+    private int totalPoints;
+    private int finalStarRating;
     public bool SelectRecipe()
     {
         List<Recipes> availableRecipes = recipes.FindAll(recipe => recipe != null && !recipe.HasBeenDone);
@@ -110,19 +114,56 @@ public class Gamemanager : MonoBehaviour
         miniGameType3.ResetGameMinigame();
         miniGameType4.ResetGameMinigame();
     }
-    private void CalculatePlayersFinalScore()
+    public void CalculatePlayersFinalScore()
     {
-        final_total_stars_awarded = 0;
-        for (int i = 0; i < RecipeSteps.Count; i++)
+        totalPoints = 0;
+        foreach (GameObject steps in RecipeSteps)
         {
-
+            MiniGameScore minigame = steps.GetComponentInChildren<MiniGameScore>(true);
+            if (minigame != null)
+            {
+                totalPoints += minigame.GetScore();
+            }
         }
+        finalStarRating = totalPoints / 3;
+        finalStarRating = Mathf.RoundToInt(finalStarRating);
+        AwardPlayerWithFinalAmountOfPoints();
+        Debug.Log("Player Points Awarded");
     }
     public void CompleteCurrentRecipe()
     {
         if (currentRecipe != null)
         {
+            CalculatePlayersFinalScore();
             currentRecipe.HasBeenDone = true;
         }
+    }
+    public void AwardPlayerWithFinalAmountOfPoints()
+    {
+        if (finalStarRating == 3)
+        {
+            EarnedStars[0].SetActive(true);
+            EarnedStars[1].SetActive(true);
+            EarnedStars[2].SetActive(true);
+        }
+        if (finalStarRating == 2)
+        {
+            EarnedStars[0].SetActive(true);
+            EarnedStars[1].SetActive(true);
+            UnearnedStars[2].SetActive(true);
+        }
+        if (finalStarRating == 1)
+        {
+            EarnedStars[0].SetActive(true);
+            UnearnedStars[1].SetActive(true);
+            UnearnedStars[2].SetActive(true);
+        }
+        if (finalStarRating == 0)
+        {
+            UnearnedStars[0].SetActive(true);
+            UnearnedStars[1].SetActive(true);
+            UnearnedStars[2].SetActive(true);
+        }
+        Debug.Log("Stars activated");
     }
 }

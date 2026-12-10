@@ -41,8 +41,8 @@ public class Buttoncontrols : MonoBehaviour
         gameManager.CompleteCurrentRecipe();
         gameManager.ResetGameLoop();
         endScreen.SetActive(true);
-        gameManager.ResetGameLoop();
-        Debug.Log("Initiate next step in recipe");
+        gameManager.CalculatePlayersFinalScore();
+        Debug.Log("Prepare for end screen");
         endScreen.SetActive(true);
         GameObject background = transform.parent.parent.transform.GetChild(0).gameObject;
         GameObject recipeStep = transform.parent.parent.gameObject;

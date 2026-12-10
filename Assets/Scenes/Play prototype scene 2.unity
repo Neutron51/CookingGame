@@ -1003,6 +1003,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 0}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -1791,6 +1792,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -2116,6 +2118,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -2264,10 +2267,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4189e9421ca14e40b5edab7525776f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Touchscreenbehavior
+  timer_clock_hand: {fileID: 0}
+  earned_stars: []
+  unearned_stars: []
   gamemanager: {fileID: 1539841518}
   target: {fileID: 460561446}
   goalRotation: 1080
   currentRotations: 0
+  max_timer_time: 0
+  current_timer_time: 0
+  star_one: 0
+  star_two: 0
+  star_three: 0
 --- !u!114 &460561448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2662,6 +2673,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 946351683}
   startScreen: {fileID: 1882007604}
   recipeScreen: {fileID: 149846296}
@@ -2738,10 +2750,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4189e9421ca14e40b5edab7525776f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Touchscreenbehavior
+  timer_clock_hand: {fileID: 0}
+  earned_stars: []
+  unearned_stars: []
   gamemanager: {fileID: 1539841518}
   target: {fileID: 541143760}
   goalRotation: 1080
   currentRotations: 0
+  max_timer_time: 0
+  current_timer_time: 0
+  star_one: 0
+  star_two: 0
+  star_three: 0
 --- !u!114 &541143762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3037,6 +3057,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 946351683}
   startScreen: {fileID: 1882007604}
   recipeScreen: {fileID: 149846296}
@@ -3380,7 +3401,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &874129599
 Transform:
   m_ObjectHideFlags: 0
@@ -4109,6 +4130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -4745,6 +4767,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -4989,6 +5012,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -5910,6 +5934,10 @@ MonoBehaviour:
     - Stir the pot
     - Drain the pasta
     - Prepare sauce
+  miniGameType1: {fileID: 0}
+  miniGameType2: {fileID: 0}
+  miniGameType3: {fileID: 0}
+  miniGameType4: {fileID: 0}
 --- !u!82 &1539841519
 AudioSource:
   m_ObjectHideFlags: 0
@@ -6153,6 +6181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -6210,6 +6239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 149846296}
@@ -6971,6 +7001,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 946351683}
   startScreen: {fileID: 1882007604}
   recipeScreen: {fileID: 149846296}
@@ -7321,6 +7352,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -8266,6 +8298,10 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 1539841518}
+    - target: {fileID: 7486338127265923687, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
+      propertyPath: max_timer_time
+      value: 120
+      objectReference: {fileID: 0}
     - target: {fileID: 7486338127265923687, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: perfectTolerance
       value: 5

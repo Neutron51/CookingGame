@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using static UnityEngine.GraphicsBuffer;
 
-public class Odotaminipeli : MonoBehaviour, ResetGameMinigame
+public class Odotaminipeli : MonoBehaviour, ResetGameMinigame, MiniGameScore
 {
     public float moveSpeed = 10f;
 
@@ -42,8 +42,9 @@ public class Odotaminipeli : MonoBehaviour, ResetGameMinigame
     [SerializeField] private GameObject timer_clock_hand;
     [SerializeField] private GameObject[] earned_stars;
     [SerializeField] private GameObject[] unearned_stars;
+
     private bool goalReached = false;
-    private int amount_of_points;
+    public int amount_of_points;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -122,6 +123,8 @@ public class Odotaminipeli : MonoBehaviour, ResetGameMinigame
             drumrollSource.PlayOneShot(successSound);
 
             gameManager.FinishRecipeStep2();
+            CheckPlayerScoreAndAwardStars();
+            goalReached = true;
         }
         else
         {
@@ -137,8 +140,9 @@ public class Odotaminipeli : MonoBehaviour, ResetGameMinigame
             {
                 Debug.Log("You Lose! Too Late!");
             }
-
             gameManager.FinishRecipeStep2();
+            CheckPlayerScoreAndAwardStars();
+            goalReached = true;
         }
     }
 
@@ -175,17 +179,21 @@ public class Odotaminipeli : MonoBehaviour, ResetGameMinigame
     private void CheckPlayerScoreAndAwardStars()
     {
         amount_of_points = 0;
-        if (current_timer_time <= star_one)
+        if (hasFailed == true)
         {
-            amount_of_points = 1;
+            amount_of_points = 0;
         }
-        if (current_timer_time <= star_two)
+        else if (current_timer_time <= star_three)
+        {
+            amount_of_points = 3;
+        }
+        else if (current_timer_time <= star_two)
         {
             amount_of_points = 2;
         }
-        if (current_timer_time <= star_three)
+        else if (current_timer_time <= star_one)
         {
-            amount_of_points = 3;
+            amount_of_points = 1;
         }
         AwardPlayerStars();
     }
@@ -196,5 +204,9 @@ public class Odotaminipeli : MonoBehaviour, ResetGameMinigame
             earned_stars[i].SetActive(amount_of_points > i);
             unearned_stars[i].SetActive(amount_of_points <= i);
         }
+    }
+    public int GetScore()
+    {
+        return amount_of_points;
     }
 }
