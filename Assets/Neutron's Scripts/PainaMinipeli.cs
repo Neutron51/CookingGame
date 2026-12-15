@@ -97,7 +97,7 @@ public class PainaMinipeli : MonoBehaviour
         }
     }
 
-    public void RestartMinigame()
+    public void ResetGameMinigame()
     {
         hasSucceeded = false;
         hasFailed = false;

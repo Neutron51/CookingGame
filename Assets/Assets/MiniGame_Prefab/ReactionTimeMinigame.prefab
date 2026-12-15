@@ -15703,6 +15703,16 @@ MonoBehaviour:
   successParticles:
   - {fileID: 4798793534761727958}
   - {fileID: 3932503065297832136}
+  gamemanager: {fileID: 0}
+  max_timer_time: 0
+  current_timer_time: 0
+  star_one: 0
+  star_two: 0
+  star_three: 0
+  amount_of_points: 0
+  timer_clock_hand: {fileID: 0}
+  earned_stars: []
+  unearned_stars: []
 --- !u!82 &3896604880312007548
 AudioSource:
   m_ObjectHideFlags: 0

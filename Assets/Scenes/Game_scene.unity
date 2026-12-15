@@ -622,10 +622,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1075511695}
     m_Modifications:
-    - target: {fileID: 300964381342434148, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 100
-      objectReference: {fileID: 0}
     - target: {fileID: 2628551345072958769, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: m_Name
       value: Odotaminipeli
@@ -633,10 +629,6 @@ PrefabInstance:
     - target: {fileID: 2628551345072958769, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: m_IsActive
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2758960452692744876, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
-      propertyPath: m_Resource
-      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8074964304249311400, guid: 9a5d18d6ffff42542844cdd081e23e2c, type: 3}
       propertyPath: m_AnchorMax.y
@@ -744,10 +736,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1075511695}
     m_Modifications:
-    - target: {fileID: 1620456154839663782, guid: b027dce982a25de498d2fe3a489f621b, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 100
-      objectReference: {fileID: 0}
     - target: {fileID: 2405469753347186453, guid: b027dce982a25de498d2fe3a489f621b, type: 3}
       propertyPath: m_Name
       value: TappingMinigame
@@ -848,10 +836,6 @@ PrefabInstance:
     - target: {fileID: 2087018735655972648, guid: e335dcf2d9b5ec742a68100681b7290c, type: 3}
       propertyPath: m_Name
       value: ReactionTimeMinigame
-      objectReference: {fileID: 0}
-    - target: {fileID: 2087018735655972648, guid: e335dcf2d9b5ec742a68100681b7290c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5319360285696509003, guid: e335dcf2d9b5ec742a68100681b7290c, type: 3}
       propertyPath: m_Pivot.x
