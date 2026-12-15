@@ -26,6 +26,8 @@ public class PainaMinipeli : MonoBehaviour
         slider.minValue = 0f;
         slider.maxValue = 100f;
         slider.value = 20f;
+
+        slider.interactable = false;
     }
 
     void Update()

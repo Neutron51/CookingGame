@@ -42,6 +42,8 @@ public class Odotaminipeli : MonoBehaviour
         slider.maxValue = 100f;
         slider.value = 0.01f;
 
+        slider.interactable = false;
+
         drumrollSource.clip = drumrollSound;
         drumrollSource.loop = true;
         drumrollSource.volume = minDrumrollVolume;
