@@ -16,21 +16,41 @@ public class Gamemanager : MonoBehaviour
     [SerializeField] List<GameObject> RecipeSteps = new List<GameObject>();
     [SerializeField] private GameObject startScreen;
     [SerializeField] private GameObject recipeScreen;
+    [SerializeField] private GameObject[] EarnedStars;
+    [SerializeField] private GameObject[] UnearnedStars;
     [SerializeField] private Recipes currentRecipe;
     [SerializeField] private int currentStep;
     public string currentRecipeText;
     public List<Recipes> recipes;
+    [SerializeField] private Touchscreenbehavior miniGameType1;
+    [SerializeField] private Odotaminipeli miniGameType2;
+    [SerializeField] private PainaMinipeli miniGameType3;
+    [SerializeField] private Reaction_time_minigame miniGameType4;
     private int final_total_stars_awarded;
-    public void SelectRecipe()
+    private int totalPoints;
+    private int finalStarRating;
+    public bool SelectRecipe()
     {
-        currentRecipe = recipes[Random.Range(0, recipes.Count)];
+        List<Recipes> availableRecipes = recipes.FindAll(recipe => recipe != null && !recipe.HasBeenDone);
+        if (availableRecipes.Count == 0)
+        {
+            Debug.Log("All recipes have been completed!");
+            return false;
+        }
+        currentRecipe = availableRecipes[Random.Range(0, availableRecipes.Count)];
+        currentRecipeText = currentRecipe.RecipeText;
+        currentStep = 0;
+        InitialInstance = false;
+        RecipeSteps.Clear();
+        return true;
+        /*currentRecipe = recipes[Random.Range(0, recipes.Count)];
         while (currentRecipe.HasBeenDone)
         {
             currentRecipe = recipes[Random.Range(0, recipes.Count)];
         }
         currentRecipeText = currentRecipe.RecipeText;
         currentRecipe.HasBeenDone = true;
-        currentStep = 0;
+        currentStep = 0;*/
     }
     public void NextStep()
     {
@@ -82,20 +102,68 @@ public class Gamemanager : MonoBehaviour
         RecipeSteps[3].transform.GetChild(1).gameObject.SetActive(true);
         Debug.Log("Initiate next step in recipe 4");
     }
-    public void GameLoops()
+    public void ResetGameLoop()
     {
         startScreen.SetActive(true);
         recipeScreen.SetActive(true);
         InitialInstance = false;
         currentRecipe = null;
         currentRecipeText = null;
+        miniGameType1.ResetGameMinigame();
+        miniGameType2.ResetGameMinigame();
+        miniGameType3.ResetGameMinigame();
+        miniGameType4.ResetGameMinigame();
     }
-    private void CalculatePlayersFinalScore()
+    public void CalculatePlayersFinalScore()
     {
-        final_total_stars_awarded = 0;
-        for (int i = 0; i < RecipeSteps.Count; i++)
+        totalPoints = 0;
+        foreach (GameObject steps in RecipeSteps)
         {
-
+            MiniGameScore minigame = steps.GetComponentInChildren<MiniGameScore>(true);
+            if (minigame != null)
+            {
+                totalPoints += minigame.GetScore();
+            }
         }
+        finalStarRating = totalPoints / 3;
+        finalStarRating = Mathf.RoundToInt(finalStarRating);
+        AwardPlayerWithFinalAmountOfPoints();
+        Debug.Log("Player Points Awarded");
+    }
+    public void CompleteCurrentRecipe()
+    {
+        if (currentRecipe != null)
+        {
+            CalculatePlayersFinalScore();
+            currentRecipe.HasBeenDone = true;
+        }
+    }
+    public void AwardPlayerWithFinalAmountOfPoints()
+    {
+        if (finalStarRating == 3)
+        {
+            EarnedStars[0].SetActive(true);
+            EarnedStars[1].SetActive(true);
+            EarnedStars[2].SetActive(true);
+        }
+        if (finalStarRating == 2)
+        {
+            EarnedStars[0].SetActive(true);
+            EarnedStars[1].SetActive(true);
+            UnearnedStars[2].SetActive(true);
+        }
+        if (finalStarRating == 1)
+        {
+            EarnedStars[0].SetActive(true);
+            UnearnedStars[1].SetActive(true);
+            UnearnedStars[2].SetActive(true);
+        }
+        if (finalStarRating == 0)
+        {
+            UnearnedStars[0].SetActive(true);
+            UnearnedStars[1].SetActive(true);
+            UnearnedStars[2].SetActive(true);
+        }
+        Debug.Log("Stars activated");
     }
 }

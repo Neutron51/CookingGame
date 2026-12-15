@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class Touchscreenbehavior : MonoBehaviour,
-    IBeginDragHandler, IDragHandler, IEndDragHandler
+    IBeginDragHandler, IDragHandler, IEndDragHandler, ResetGameMinigame, MiniGameScore
 {
     [SerializeField] private GameObject timer_clock_hand;
     [SerializeField] private GameObject[] earned_stars;
@@ -18,7 +18,7 @@ public class Touchscreenbehavior : MonoBehaviour,
     [SerializeField] private float star_three;
     private Vector2 lastDirection;
     private bool goalReached = false;
-    private int amount_of_points;
+    public int amount_of_points;
     private void Start()
     {
         MinigameTimerSetup();
@@ -103,5 +103,26 @@ public class Touchscreenbehavior : MonoBehaviour,
             earned_stars[i].SetActive(amount_of_points > i);
             unearned_stars[i].SetActive(amount_of_points <= i);
         }
+    }
+    public void ResetGameMinigame()
+    {
+        goalReached = false;
+        currentRotations = 0f;
+        current_timer_time = 0f;
+        lastDirection = Vector2.zero;
+        MinigameTimerSetup();
+        timer_clock_hand.transform.localRotation = Quaternion.identity;
+        foreach (GameObject star in earned_stars)
+        {
+            star.SetActive(false);
+        }
+        foreach (GameObject star in unearned_stars)
+        {
+            star.SetActive(false);
+        }
+    }
+    public int GetScore()
+    {
+        return amount_of_points;
     }
 }

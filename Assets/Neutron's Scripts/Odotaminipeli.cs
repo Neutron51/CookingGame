@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using static UnityEngine.GraphicsBuffer;
 
-public class Odotaminipeli : MonoBehaviour
+public class Odotaminipeli : MonoBehaviour, ResetGameMinigame, MiniGameScore
 {
     public float moveSpeed = 10f;
 
@@ -34,6 +34,17 @@ public class Odotaminipeli : MonoBehaviour
     private bool hasStopped = false;
 
     [SerializeField] private Gamemanager gameManager;
+    [SerializeField] private float max_timer_time;
+    [SerializeField] private float current_timer_time;
+    [SerializeField] private float star_one;
+    [SerializeField] private float star_two;
+    [SerializeField] private float star_three;
+    [SerializeField] private GameObject timer_clock_hand;
+    [SerializeField] private GameObject[] earned_stars;
+    [SerializeField] private GameObject[] unearned_stars;
+
+    private bool goalReached = false;
+    public int amount_of_points;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -48,11 +59,18 @@ public class Odotaminipeli : MonoBehaviour
         drumrollSource.loop = true;
         drumrollSource.volume = minDrumrollVolume;
         drumrollSource.Play();
+        MinigameTimerSetup();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (goalReached)
+            return;
+        current_timer_time += Time.deltaTime;
+        current_timer_time = Mathf.Min(current_timer_time, max_timer_time);
+        SyncClockhandWithTimer();
+
         if (hasStopped)
         {
             return;
@@ -88,14 +106,14 @@ public class Odotaminipeli : MonoBehaviour
     }
     public void ButtonTap()
     {
-        if (hasStopped)
+        if (hasStopped || current_timer_time == max_timer_time)
         {
             return;
         }
 
         hasStopped = true;
         drumrollSource.Stop();
-
+        
         float currentValue = slider.value;
 
         if (currentValue >= perfectMin && currentValue <= perfectMax)
@@ -106,7 +124,9 @@ public class Odotaminipeli : MonoBehaviour
 
             drumrollSource.PlayOneShot(successSound);
 
-            //gameManager.FinishRecipeStep2();
+            gameManager.FinishRecipeStep2();
+            CheckPlayerScoreAndAwardStars();
+            goalReached = true;
         }
         else
         {
@@ -122,12 +142,13 @@ public class Odotaminipeli : MonoBehaviour
             {
                 Debug.Log("You Lose! Too Late!");
             }
-
-            //gameManager.FinishRecipeStep2();
+            gameManager.FinishRecipeStep2();
+            CheckPlayerScoreAndAwardStars();
+            goalReached = true;
         }
     }
 
-    public void RestartMinigame()
+    public void ResetGameMinigame()
     {
         hasSucceeded = false;
         hasFailed = false;
@@ -143,5 +164,51 @@ public class Odotaminipeli : MonoBehaviour
         drumrollSource.Play();
 
         Debug.Log("Minigame restarted!");
+    }
+    private void SyncClockhandWithTimer()
+    {
+        float timePercentage = current_timer_time / max_timer_time;
+        float rotation = timePercentage * 360f;
+        timer_clock_hand.transform.localRotation = Quaternion.Euler(0f, 0f, -rotation);
+    }
+    private void MinigameTimerSetup()
+    {
+        current_timer_time = 0f;
+        star_one = max_timer_time * 0.75f;
+        star_two = max_timer_time * 0.85f;
+        star_three = max_timer_time * 0.90f;
+    }
+    private void CheckPlayerScoreAndAwardStars()
+    {
+        amount_of_points = 0;
+        if (hasFailed == true)
+        {
+            amount_of_points = 0;
+        }
+        else if (current_timer_time <= star_three)
+        {
+            amount_of_points = 3;
+        }
+        else if (current_timer_time <= star_two)
+        {
+            amount_of_points = 2;
+        }
+        else if (current_timer_time <= star_one)
+        {
+            amount_of_points = 1;
+        }
+        AwardPlayerStars();
+    }
+    private void AwardPlayerStars()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            earned_stars[i].SetActive(amount_of_points > i);
+            unearned_stars[i].SetActive(amount_of_points <= i);
+        }
+    }
+    public int GetScore()
+    {
+        return amount_of_points;
     }
 }
