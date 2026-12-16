@@ -42,7 +42,6 @@ public class Odotaminipeli : MonoBehaviour, ResetGameMinigame, MiniGameScore
     [SerializeField] private GameObject timer_clock_hand;
     [SerializeField] private GameObject[] earned_stars;
     [SerializeField] private GameObject[] unearned_stars;
-
     private bool goalReached = false;
     public int amount_of_points;
 

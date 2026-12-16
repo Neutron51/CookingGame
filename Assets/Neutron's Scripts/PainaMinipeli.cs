@@ -24,6 +24,7 @@ public class PainaMinipeli : MonoBehaviour, ResetGameMinigame, MiniGameScore
     [SerializeField] private GameObject timer_clock_hand;
     [SerializeField] private GameObject[] earned_stars;
     [SerializeField] private GameObject[] unearned_stars;
+    [SerializeField] private AnimationClip stepAnimation;
     private bool goalReached = false;
     public int amount_of_points;
 

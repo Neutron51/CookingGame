@@ -44,6 +44,7 @@ public class Touchscreenbehavior : MonoBehaviour,
         if (target == null)
             target = transform;
         Vector2 center = RectTransformUtility.WorldToScreenPoint(eventData.pressEventCamera, target.position);
+        //Vector2 center = Camera.main.WorldToScreenPoint(target.position);
         lastDirection = eventData.position - center;
     }
     public void OnDrag(PointerEventData eventData)
@@ -53,6 +54,7 @@ public class Touchscreenbehavior : MonoBehaviour,
             return;
         }
         Vector2 center = RectTransformUtility.WorldToScreenPoint(eventData.pressEventCamera,target.position);
+        //Vector2 center = Camera.main.WorldToScreenPoint(target.position);
         Vector2 currentDirection = eventData.position - center;
         if (lastDirection.sqrMagnitude < 0.001f || currentDirection.sqrMagnitude < 0.001f)
         {
@@ -60,6 +62,7 @@ public class Touchscreenbehavior : MonoBehaviour,
         }
         float angle = Vector2.SignedAngle(lastDirection, currentDirection);
         target.Rotate(0f, 0f, angle);
+        //target.Rotate(0f, angle, 0f);
         currentRotations += Mathf.Abs(angle);
         lastDirection = currentDirection;
     }

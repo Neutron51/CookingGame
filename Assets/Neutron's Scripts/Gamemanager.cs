@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -84,22 +85,26 @@ public class Gamemanager : MonoBehaviour
     }
     public void FinishRecipeStep1()
     {
-        RecipeSteps[0].transform.GetChild(1).gameObject.SetActive(true);
+        StartCoroutine(FinishRecipeProcess(RecipeSteps[0]));
+        //RecipeSteps[0].transform.GetChild(1).gameObject.SetActive(true);
         Debug.Log("Initiate next step in recipe 1");
     }
     public void FinishRecipeStep2()
     {
-        RecipeSteps[1].transform.GetChild(1).gameObject.SetActive(true);
+        StartCoroutine(FinishRecipeProcess(RecipeSteps[1]));
+        //RecipeSteps[1].transform.GetChild(1).gameObject.SetActive(true);
         Debug.Log("Initiate next step in recipe 2");
     }
     public void FinishRecipeStep3()
     {
-        RecipeSteps[2].transform.GetChild(1).gameObject.SetActive(true);
+        StartCoroutine(FinishRecipeProcess(RecipeSteps[2]));
+        //RecipeSteps[2].transform.GetChild(1).gameObject.SetActive(true);
         Debug.Log("Initiate next step in recipe 3");
     }
     public void FinishRecipeStep4()
     {
-        RecipeSteps[3].transform.GetChild(1).gameObject.SetActive(true);
+        StartCoroutine(FinishRecipeProcess(RecipeSteps[3]));
+        //RecipeSteps[3].transform.GetChild(1).gameObject.SetActive(true);
         Debug.Log("Initiate next step in recipe 4");
     }
     public void ResetGameLoop()
@@ -165,5 +170,24 @@ public class Gamemanager : MonoBehaviour
             UnearnedStars[2].SetActive(true);
         }
         Debug.Log("Stars activated");
+    }
+    private IEnumerator FinishRecipeProcess(GameObject step)
+    {
+        Animator animation = step.GetComponentInChildren<Animator>(true);
+        if (animation != null)
+        {
+            animation.SetTrigger("Trigger");
+            while (animation.GetCurrentAnimatorStateInfo(0).IsName("Start"))
+            {
+                yield return null;
+            }
+            while (animation.IsInTransition(0) ||
+                   animation.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+            {
+                yield return null;
+            }
+        }
+        step.transform.GetChild(1).gameObject.SetActive(true);
+        Debug.Log("Done");
     }
 }
