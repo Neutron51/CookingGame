@@ -123,7 +123,7 @@ public class Odotaminipeli : MonoBehaviour, ResetGameMinigame, MiniGameScore
 
             drumrollSource.PlayOneShot(successSound);
 
-            gameManager.FinishRecipeStep2();
+            gameManager.FinishCurrentRecipeStep();
             CheckPlayerScoreAndAwardStars();
             goalReached = true;
         }
@@ -141,7 +141,7 @@ public class Odotaminipeli : MonoBehaviour, ResetGameMinigame, MiniGameScore
             {
                 Debug.Log("You Lose! Too Late!");
             }
-            gameManager.FinishRecipeStep2();
+            gameManager.FinishCurrentRecipeStep();
             CheckPlayerScoreAndAwardStars();
             goalReached = true;
         }

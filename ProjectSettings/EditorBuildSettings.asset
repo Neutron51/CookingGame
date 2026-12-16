@@ -14,9 +14,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Credit_scene.unity
     guid: 0228de8a1e2a5f04dbe9cdd0512f4db5
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Play prototype scene.unity
     guid: cb0e13eadb6f2494abdcf85c95a66d04
+  - enabled: 1
+    path: Assets/Scenes/Play prototype scene 1.unity
+    guid: ef0e06ae337c493448eab9d3735c1683
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: a77c465b595f87e4b81a2f754db499f2, type: 2}
   m_UseUCBPForAssetBundles: 0

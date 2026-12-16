@@ -170,7 +170,7 @@ public class Reaction_time_minigame : MonoBehaviour, ResetGameMinigame, MiniGame
         goalReached = true;
         hasSucceeded = true;
         CheckPlayerScoreAndAwardStars();
-        gamemanager.FinishRecipeStep4();
+        gamemanager.FinishCurrentRecipeStep();
         Debug.Log("Minigame Complete!");
     }
 
@@ -179,7 +179,7 @@ public class Reaction_time_minigame : MonoBehaviour, ResetGameMinigame, MiniGame
         goalReached = true;
         hasFailed = true;
         CheckPlayerScoreAndAwardStars();
-        gamemanager.FinishRecipeStep4();
+        gamemanager.FinishCurrentRecipeStep();
         Debug.Log("Minigame Failed!");
     }
 

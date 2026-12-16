@@ -83,30 +83,40 @@ public class Gamemanager : MonoBehaviour
             RecipeSteps[currentStep].SetActive(true);
         }
     }
-    public void FinishRecipeStep1()
-    {
-        StartCoroutine(FinishRecipeProcess(RecipeSteps[0]));
-        //RecipeSteps[0].transform.GetChild(1).gameObject.SetActive(true);
-        Debug.Log("Initiate next step in recipe 1");
-    }
-    public void FinishRecipeStep2()
-    {
-        StartCoroutine(FinishRecipeProcess(RecipeSteps[1]));
-        //RecipeSteps[1].transform.GetChild(1).gameObject.SetActive(true);
-        Debug.Log("Initiate next step in recipe 2");
-    }
-    public void FinishRecipeStep3()
-    {
-        StartCoroutine(FinishRecipeProcess(RecipeSteps[2]));
-        //RecipeSteps[2].transform.GetChild(1).gameObject.SetActive(true);
-        Debug.Log("Initiate next step in recipe 3");
-    }
+    /*public void FinishRecipeStep1()
+     {
+         StartCoroutine(FinishRecipeProcess(RecipeSteps[0]));
+         //RecipeSteps[0].transform.GetChild(1).gameObject.SetActive(true);
+         Debug.Log("Initiate next step in recipe 1");
+     }
+     public void FinishRecipeStep2()
+     {
+         StartCoroutine(FinishRecipeProcess(RecipeSteps[1]));
+         //RecipeSteps[1].transform.GetChild(1).gameObject.SetActive(true);
+         Debug.Log("Initiate next step in recipe 2");
+     }
+     public void FinishRecipeStep3()
+     {
+         StartCoroutine(FinishRecipeProcess(RecipeSteps[2]));
+         //RecipeSteps[2].transform.GetChild(1).gameObject.SetActive(true);
+         Debug.Log("Initiate next step in recipe 3");
+     }
+
     public void FinishRecipeStep4()
     {
         StartCoroutine(FinishRecipeProcess(RecipeSteps[3]));
         //RecipeSteps[3].transform.GetChild(1).gameObject.SetActive(true);
         Debug.Log("Initiate next step in recipe 4");
+    }*/
+    public void FinishCurrentRecipeStep()
+    {
+        if (currentStep >= 0 && currentStep < RecipeSteps.Count)
+        {
+            StartCoroutine(FinishRecipeProcess(RecipeSteps[currentStep]));
+            Debug.Log("Finishing recipe step: " + currentStep);
+        }
     }
+
     public void ResetGameLoop()
     {
         startScreen.SetActive(true);

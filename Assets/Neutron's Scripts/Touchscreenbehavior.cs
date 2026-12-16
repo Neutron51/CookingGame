@@ -33,7 +33,7 @@ public class Touchscreenbehavior : MonoBehaviour,
         if (currentRotations >= goalRotation || current_timer_time == max_timer_time)
         {
             goalReached = true;
-            gamemanager.FinishRecipeStep1();
+            gamemanager.FinishCurrentRecipeStep();
             CheckPlayerScoreAndAwardStars();
             Debug.Log("Goal reached, minigame finished");
             Debug.Log("Goal rotation reset");
