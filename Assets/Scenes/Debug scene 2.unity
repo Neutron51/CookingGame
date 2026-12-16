@@ -1470,118 +1470,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!1 &259618730
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 259618734}
-  - component: {fileID: 259618733}
-  - component: {fileID: 259618732}
-  - component: {fileID: 259618731}
-  m_Layer: 0
-  m_Name: Monkey
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!65 &259618731
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259618730}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &259618732
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259618730}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &259618733
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259618730}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &259618734
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259618730}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 337.63757, y: 0.00001, z: 367.94965}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &261734699
 GameObject:
   m_ObjectHideFlags: 0
@@ -1848,6 +1736,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -2100,6 +1989,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -2248,10 +2138,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4189e9421ca14e40b5edab7525776f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Touchscreenbehavior
+  timer_clock_hand: {fileID: 0}
+  earned_stars: []
+  unearned_stars: []
   gamemanager: {fileID: 1539841518}
   target: {fileID: 460561446}
   goalRotation: 1080
   currentRotations: 0
+  max_timer_time: 0
+  current_timer_time: 0
+  star_one: 0
+  star_two: 0
+  star_three: 0
+  amount_of_points: 0
 --- !u!114 &460561448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2787,6 +2686,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 946351683}
   startScreen: {fileID: 1882007604}
   recipeScreen: {fileID: 149846296}
@@ -2863,10 +2763,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4189e9421ca14e40b5edab7525776f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Touchscreenbehavior
+  timer_clock_hand: {fileID: 0}
+  earned_stars: []
+  unearned_stars: []
   gamemanager: {fileID: 1539841518}
   target: {fileID: 541143760}
   goalRotation: 1080
   currentRotations: 0
+  max_timer_time: 0
+  current_timer_time: 0
+  star_one: 0
+  star_two: 0
+  star_three: 0
+  amount_of_points: 0
 --- !u!114 &541143762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3265,6 +3174,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 946351683}
   startScreen: {fileID: 1882007604}
   recipeScreen: {fileID: 149846296}
@@ -4189,6 +4099,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -4752,6 +4663,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -4997,6 +4909,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -5816,6 +5729,8 @@ MonoBehaviour:
   RecipeSteps: []
   startScreen: {fileID: 1882007604}
   recipeScreen: {fileID: 592737247}
+  EarnedStars: []
+  UnearnedStars: []
   currentRecipe:
     HasBeenDone: 0
     RecipeText: 
@@ -5842,6 +5757,10 @@ MonoBehaviour:
     - Stir the pot
     - Drain the pasta
     - Prepare sauce
+  miniGameType1: {fileID: 0}
+  miniGameType2: {fileID: 0}
+  miniGameType3: {fileID: 0}
+  miniGameType4: {fileID: 0}
 --- !u!82 &1539841519
 AudioSource:
   m_ObjectHideFlags: 0
@@ -5853,7 +5772,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 3a3a514fd6c9e4b4a9dc84c0d35daa95, type: 3}
+  m_Resource: {fileID: 8300000, guid: 0a91dc171f37be2488e24164f675b1d7, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.04
   m_Pitch: 1
@@ -6086,6 +6005,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 0}
@@ -6280,6 +6200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 0}
   startScreen: {fileID: 0}
   recipeScreen: {fileID: 149846296}
@@ -7269,6 +7190,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buttoncontrols
   gameManager: {fileID: 1539841518}
+  endScreen: {fileID: 0}
   RecipeTextBox: {fileID: 946351683}
   startScreen: {fileID: 1882007604}
   recipeScreen: {fileID: 149846296}
@@ -8451,4 +8373,3 @@ SceneRoots:
   - {fileID: 77693261}
   - {fileID: 1336571945}
   - {fileID: 874129599}
-  - {fileID: 259618734}
