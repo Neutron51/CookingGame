@@ -39,7 +39,7 @@ public class Gamemanager : MonoBehaviour
             return false;
         }
         currentRecipe = availableRecipes[Random.Range(0, availableRecipes.Count)];
-        currentRecipeText = currentRecipe.RecipeText;
+        currentRecipeText = currentRecipe.Recipe;
         currentStep = 0;
         InitialInstance = false;
         RecipeSteps.Clear();
